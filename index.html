@@ -3,54 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cafetería dulce — ES6+</title>
+  <title>CAFETERIA BLUE HOUR</title>
   <style>
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(135deg, #fdf6ec 0%, #f5e1c8 100%);
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      color: #4a2c2a;
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 940px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background-color: #eff6ff;
+      color: #1e293b;
     }
-
-    .tarjeta {
-      background-color: #fffaf3;
-      border: 2px solid #d4a373;
-      border-radius: 20px;
-      padding: 32px 36px;
-      max-width: 420px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(74, 44, 42, 0.12);
+    h1, h2 {
+      color: #1e3a8a;
     }
-
-    .iconos {
-      font-size: 2.6rem;
-      margin-bottom: 12px;
-      letter-spacing: 8px;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
     }
-
-    h1 {
-      margin: 0 0 18px;
-      font-size: 1.8rem;
-      color: #6f4e37;
+    .card {
+      background: #ffffff;
+      padding: 1rem;
+      border-radius: 8px;
+      border-top: 4px solid #2563eb;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
     }
-
-    .menu-mini {
-      margin-top: 18px;
-      font-size: 1.4rem;
-      letter-spacing: 6px;
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.8rem;
+      border-radius: 4px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
-  <div class="tarjeta">
-    <div class="iconos">☕🥐🍰</div>
-    <h1>Cafetería dulce</h1>
-    <div class="menu-mini">🧁 🍪 🥧 ☕</div>
-  </div>
+
+  <h1>CAFETERIA BLUE HOUR</h1>
+
+  <h2>1. Menú de Blue Hour</h2>
+  <div id="menu-blue-hour" class="grid"></div>
 
   <script src="app.js"></script>
 </body>
