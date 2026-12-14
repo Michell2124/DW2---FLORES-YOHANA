@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuarios - Axios</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      padding: 2rem 1rem;
+    }
+
+    .contenedor {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #111827;
+    }
+
+    .mensaje {
+      text-align: center;
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      color: #4b5563;
+    }
+
+    .error {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 0.95rem 1.2rem;
+      border-radius: 8px;
+      max-width: 520px;
+      margin: 1rem auto;
+      font-weight: 500;
+    }
+
+    .cuadricula {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .tarjeta {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 1.25rem;
+      border-top: 4px solid #2563eb;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .tarjeta h2 {
+      font-size: 1.15rem;
+      color: #1e3a8a;
+      margin-bottom: 0.65rem;
+    }
+
+    .tarjeta p {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <h1>Directorio de Usuarios</h1>
+    <p id="estado" class="mensaje">Cargando...</p>
+    <section id="tarjetas" class="cuadricula"></section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
