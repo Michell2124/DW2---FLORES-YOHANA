@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Blue Hours · Menú</title>
+  <style>
+    :root {
+      --bg: #f1f7fd;
+      --surface: #ffffff;
+      --tint: #dcebfa;
+      --accent: #3a78b5;
+      --accent-dark: #285b8d;
+      --ink: #16324f;
+      --muted: #4f6d8c;
+      --border: #c9def3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .logo-dot {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 0.85rem;
+    }
+    .btn {
+      background: var(--accent); color: #fff; border: none; border-radius: 999px;
+      padding: 0.55rem 1.05rem; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-dark); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-outline { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); }
+    .btn-mini { padding: 0.28rem 0.65rem; font-size: 0.8rem; border-radius: 8px; }
+
+    .wrap {
+      max-width: 1240px; margin: 1.35rem auto 2.5rem; padding: 0 1.25rem;
+      display: grid; grid-template-columns: 1fr 360px; gap: 1.5rem; align-items: start;
+    }
+    .controls, .add-form { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .add-form {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 0.9rem 1rem; align-items: center;
+    }
+    input, select {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.55rem 0.9rem; color: var(--ink); font-size: 0.9rem;
+    }
+    .controls input { flex: 1 1 220px; }
+    .add-form input[type="text"] { flex: 1 1 165px; }
+    .add-form input[type="number"] { width: 95px; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem;
+    }
+    .card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 8px 24px rgba(22, 50, 79, 0.06); display: flex; flex-direction: column;
+    }
+    .art-btn {
+      all: unset; cursor: pointer; position: relative; display: block;
+      background: linear-gradient(180deg, #e5f1fc 0%, #f7fbff 100%); border-bottom: 1px solid var(--border);
+    }
+    .art-caption {
+      position: absolute; inset: 0; padding: 0.6rem 0.75rem;
+      display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+    }
+    .art-title {
+      color: var(--ink); font-weight: 800; font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0.18rem 0.55rem; border-radius: 8px; align-self: flex-start;
+      box-shadow: 0 2px 6px rgba(22, 50, 79, 0.06);
+    }
+    .pill-tag {
+      align-self: flex-start; background: var(--accent); color: #fff;
+      font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.58rem; border-radius: 999px;
+    }
+    .card-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    .card-body p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    .drink-temp { display: inline-flex; gap: 0.35rem; align-items: center; font-size: 0.8rem; }
+    .drink-temp select { padding: 0.28rem 0.65rem; font-size: 0.8rem; }
+    .card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1.2rem; position: sticky; top: 4.8rem; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .temp-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem;
+      background: var(--tint); padding: 0.25rem; border-radius: 999px;
+    }
+    .temp-switch button {
+      border: none; border-radius: 999px; padding: 0.45rem; font-weight: 700; cursor: pointer;
+      background: transparent; color: var(--ink);
+    }
+    .temp-switch button.active { background: var(--accent); color: #fff; }
+    .callout-box {
+      background: #f6fafe; border: 1px solid var(--border); border-radius: 14px;
+      padding: 0.75rem; display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    #detail-svg { min-height: 150px; display: flex; align-items: center; justify-content: center; }
+    #detail-svg svg { width: 100%; height: 150px; display: block; }
+    .detail-name { margin: 0; font-weight: 800; font-size: 1rem; }
+    .callout-list { margin: 0; padding-left: 1.1rem; font-size: 0.84rem; color: var(--muted); }
+    .cart-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      padding: 0.45rem 0; border-bottom: 1px dashed var(--border); font-size: 0.86rem;
+    }
+    .cart-actions { display: flex; align-items: center; gap: 0.3rem; }
+    .status { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    @media (max-width: 1020px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } .panel { position: static; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand"><span class="logo-dot">BH</span><span>Auto Blue Hours</span></div>
+      <div style="display:flex; gap:0.5rem;">
+        <button type="button" class="btn btn-outline" id="btn-reset">Restaurar 6</button>
+        <button type="button" class="btn btn-outline" id="btn-get">API GET</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section>
+      <div class="controls">
+        <input id="search-input" type="search" placeholder="Buscar bebida o postre..." />
+        <select id="category-select">
+          <option value="todos">Todos</option>
+          <option value="bebida">Bebidas</option>
+          <option value="postre">Postres</option>
+        </select>
+      </div>
+
+      <form class="add-form" id="add-product-form">
+        <input id="new-name" type="text" placeholder="Nuevo producto (ej. Mocha Azul)" required />
+        <select id="new-category">
+          <option value="bebida">Bebida</option>
+          <option value="postre">Postre</option>
+        </select>
+        <input id="new-price" type="number" min="1" step="0.5" placeholder="Bs" required />
+        <input id="new-notes" type="text" placeholder="Descripción breve" />
+        <button type="submit" class="btn">+ Agregar</button>
+      </form>
+
+      <div class="grid" id="menu-grid"></div>
+    </section>
+
+    <aside class="panel">
+      <h2 id="detail-title" style="margin:0; font-size:1.12rem;">Vista del producto</h2>
+
+      <select id="product-select" aria-label="Elegir producto"></select>
+
+      <div class="temp-switch" role="group" aria-label="Temperatura">
+        <button type="button" id="btn-hot" class="active">Caliente</button>
+        <button type="button" id="btn-cold">Frío</button>
+      </div>
+
+      <div class="callout-box">
+        <div id="detail-svg"></div>
+        <p class="detail-name" id="detail-name"></p>
+        <ul class="callout-list" id="detail-notes"></ul>
+        <button type="button" class="btn btn-outline btn-mini" id="btn-toggle-art">Alternar dibujo (1.ª / 2.ª)</button>
+      </div>
+
+      <hr style="border:0; border-top:1px solid var(--border); width:100%; margin:0.2rem 0;" />
+
+      <h2 style="margin:0; font-size:1.08rem;">Pedido Auto (<span id="cart-total">Bs 0.00</span>)</h2>
+      <div id="cart-list"></div>
+      <button type="button" class="btn" id="btn-checkout" disabled>Enviar pedido</button>
+
+      <hr style="border:0; border-top:1px solid var(--border); width:100%; margin:0.2rem 0;" />
+
+      <select id="mood-select">
+        <option value="estudio">Modo estudio / ruta</option>
+        <option value="relax">Modo relax</option>
+      </select>
+      <button type="button" class="btn btn-outline" id="btn-ai">Pedir sugerencia IA</button>
+      <button type="button" class="btn btn-mini" id="btn-ai-add" style="display:none;">Agregar combo al pedido</button>
+      <p class="status" id="ai-output"></p>
+      <p class="status" id="status-msg" role="status"></p>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
+  <script>
+    const DEFAULT_MENU = [
+      { id: 1, name: 'Blue Hour Latte', category: 'bebida', price: 24, notes: 'Espresso suave con espuma azul cielo', hotInfo: ['18g espresso doble', 'Leche vaporizada tibia'], coldInfo: ['Hielo cristalino', 'Cold foam azul bajito'], artA: 'latte', artB: 'coldbrew' },
+      { id: 2, name: 'Matcha Cielo', category: 'bebida', price: 26, notes: 'Matcha ceremonial batido en azul bajito', hotInfo: ['19g té ceremonial', 'Microespuma suave'], coldInfo: ['Batido en frío', 'Leche de coco fresca'], artA: 'matcha', artB: 'latte' },
+      { id: 3, name: 'Cold Brew Vainilla', category: 'bebida', price: 25, notes: 'Extracción en frío por 16 horas', hotInfo: ['Versión Americano tibia', 'Cuerpo limpio'], coldInfo: ['16h en frío', 'Crema de vainilla'], artA: 'coldbrew', artB: 'matcha' },
+      { id: 4, name: 'Croissant Almendra', category: 'postre', price: 22, notes: 'Hojaldre dorado con láminas tostadas', hotInfo: ['Recién horneado', 'Crema de almendra tibia'], coldInfo: ['Temperatura ambiente', 'Relleno crema fría'], artA: 'croissant', artB: 'cake' },
+      { id: 5, name: 'Tarta Nube Azul', category: 'postre', price: 28, notes: 'Cheesecake ligero con glaseado celeste', hotInfo: ['Base galleta tostada', 'Compota tibia de mora'], coldInfo: ['Porción bien fría', 'Glaseado azul pastel'], artA: 'cake', artB: 'croissant' },
+      { id: 6, name: 'Roll Canela Celeste', category: 'postre', price: 21, notes: 'Masa esponjosa con glaseado de vainilla', hotInfo: ['Tibio del horno', 'Canela intensa'], coldInfo: ['Con helado de vainilla', 'Toque cítrico'], artA: 'cake', artB: 'latte' }
+    ];
+
+    const cloneMenu = () => JSON.parse(JSON.stringify(DEFAULT_MENU));
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    function drawIllustration(kind, variant = 1, height = 150) {
+      const uid = `${kind}_${variant}_${height}`;
+      const isAlt = variant === 2;
+
+      const defs = `
+        <defs>
+          <radialGradient id="sh_${uid}" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#16324f" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#16324f" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="cup_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="${isAlt ? '#bdd8f5' : '#e3effc'}"/>
+            <stop offset="100%" stop-color="${isAlt ? '#6fa0d1' : '#96bce3'}"/>
+          </linearGradient>
+          <linearGradient id="coffee_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="${isAlt ? '#486b91' : '#85583a'}"/>
+            <stop offset="100%" stop-color="${isAlt ? '#233e5c' : '#3d2415'}"/>
+          </linearGradient>
+          <linearGradient id="matcha_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c6eccd"/>
+            <stop offset="65%" stop-color="${isAlt ? '#589664' : '#7ac288'}"/>
+            <stop offset="100%" stop-color="#3b6e46"/>
+          </linearGradient>
+          <linearGradient id="pastry_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffebd0"/>
+            <stop offset="55%" stop-color="${isAlt ? '#df9e5e' : '#f2ba7e'}"/>
+            <stop offset="100%" stop-color="#bd7439"/>
+          </linearGradient>
+          <linearGradient id="frost_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="${isAlt ? '#7fb2e3' : '#b7d8f7'}"/>
+          </linearGradient>
+          <linearGradient id="glass_${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#d5e9fb" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#84b6e6" stop-opacity="0.75"/>
+          </linearGradient>
+          <filter id="soft3d_${uid}" x="-18%" y="-18%" width="136%" height="136%">
+            <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#16324f" flood-opacity="0.16"/>
+          </filter>
+        </defs>
+      `;
+
+      const scenes = {
+        latte: `
+          <ellipse cx="160" cy="157" rx="78" ry="12" fill="url(#sh_${uid})"/>
+          <ellipse cx="160" cy="149" rx="66" ry="12" fill="url(#cup_${uid})"/>
+          <path d="M214 82 h19 c17 0 26 10 26 24 s-10 24 -26 24 h-19" fill="none" stroke="url(#cup_${uid})" stroke-width="15" stroke-linecap="round" filter="url(#soft3d_${uid})"/>
+          <path d="M100 68 h120 v48 c0 28 -22 41 -60 41 s-60 -13 -60 -41z" fill="url(#cup_${uid})" filter="url(#soft3d_${uid})"/>
+          <ellipse cx="160" cy="68" rx="60" ry="15" fill="#d3e6f7"/>
+          <ellipse cx="160" cy="70" rx="51" ry="11" fill="url(#coffee_${uid})"/>
+          <circle cx="144" cy="69" r="10" fill="#f4f9ff" opacity="0.92"/>
+          <circle cx="160" cy="65" r="12" fill="#ffffff" opacity="0.96"/>
+          <circle cx="176" cy="69" r="10" fill="#dcebfa" opacity="0.92"/>
+          <ellipse cx="127" cy="108" rx="7.5" ry="24" fill="#ffffff" opacity="0.5"/>
+          <path d="M134 45 c-9 -10 4 -18 -2 -28" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+          <path d="M164 41 c-9 -10 4 -18 -2 -28" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
+        `,
+        coldbrew: `
+          <ellipse cx="160" cy="158" rx="60" ry="10" fill="url(#sh_${uid})"/>
+          <path d="M115 46 h90 l-9 106 c-1 6 -6 10 -13 10 h-46 c-7 0 -12 -4 -13 -10z" fill="url(#glass_${uid})" filter="url(#soft3d_${uid})"/>
+          <path d="M121 82 h78 l-7 68 c-1 4 -4 6 -8 6 h-48 c-4 0 -7 -2 -8 -6z" fill="${isAlt ? '#386594' : '#6c4932'}" opacity="0.88"/>
+          <circle cx="136" cy="76" r="11" fill="#ffffff"/>
+          <circle cx="154" cy="72" r="14" fill="#eef6fd"/>
+          <circle cx="174" cy="74" r="12" fill="#dcebfa"/>
+          <circle cx="190" cy="78" r="9" fill="#ffffff"/>
+          <rect x="130" y="96" width="23" height="23" rx="6" transform="rotate(-12 141 107)" fill="#ffffff" opacity="0.78"/>
+          <rect x="163" y="109" width="21" height="21" rx="6" transform="rotate(15 173 119)" fill="#ffffff" opacity="0.68"/>
+          <path d="M179 22 l-19 124" fill="none" stroke="#3a78b5" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M179 22 l18 -6" fill="none" stroke="#285b8d" stroke-width="7.5" stroke-linecap="round"/>
+          <rect x="127" y="90" width="8" height="46" rx="4" fill="#ffffff" opacity="0.48"/>
+        `,
+        matcha: `
+          <ellipse cx="160" cy="158" rx="64" ry="10" fill="url(#sh_${uid})"/>
+          <path d="M109 50 h102 l-12 104 c-1 5 -5 8 -10 8 h-58 c-5 0 -9 -3 -10 -8z" fill="url(#glass_${uid})" filter="url(#soft3d_${uid})"/>
+          <path d="M115 84 h90 l-10 68 h-70z" fill="url(#matcha_${uid})"/>
+          <circle cx="134" cy="79" r="11" fill="#ffffff"/>
+          <circle cx="154" cy="75" r="14" fill="#eef6fd"/>
+          <circle cx="176" cy="77" r="12" fill="#dcebfa"/>
+          <circle cx="192" cy="81" r="9" fill="#ffffff"/>
+          <circle cx="144" cy="115" r="6" fill="#e9f8ec" opacity="0.7"/>
+          <circle cx="174" cy="129" r="7" fill="#e9f8ec" opacity="0.55"/>
+          <path d="M173 24 l-15 116" fill="none" stroke="#3a78b5" stroke-width="7" stroke-linecap="round"/>
+          <rect x="125" y="94" width="7.5" height="42" rx="3.75" fill="#ffffff" opacity="0.48"/>
+        `,
+        croissant: `
+          <ellipse cx="160" cy="155" rx="82" ry="11" fill="url(#sh_${uid})"/>
+          <path d="M68 124 C68 99, 91 87, 113 93 C120 72, 139 67, 154 81 C157 73, 163 73, 166 81 C181 67, 200 72, 207 93 C229 87, 252 99, 252 124 C248 143, 219 150, 195 142 C181 152, 168 152, 160 144 C152 152, 139 152, 125 142 C101 150, 72 143, 68 124 Z" fill="url(#pastry_${uid})" filter="url(#soft3d_${uid})"/>
+          <path d="M113 93 C105 112, 108 129, 124 141" fill="none" stroke="#995826" stroke-width="4.2" stroke-linecap="round" opacity="0.58"/>
+          <path d="M145 83 C140 108, 143 129, 154 144" fill="none" stroke="#995826" stroke-width="4.2" stroke-linecap="round" opacity="0.58"/>
+          <path d="M175 83 C180 108, 177 129, 166 144" fill="none" stroke="#995826" stroke-width="4.2" stroke-linecap="round" opacity="0.58"/>
+          <path d="M207 93 C215 112, 212 129, 196 141" fill="none" stroke="#995826" stroke-width="4.2" stroke-linecap="round" opacity="0.58"/>
+          <ellipse cx="160" cy="95" rx="36" ry="7.5" fill="#fff7ea" opacity="0.65"/>
+          <circle cx="128" cy="108" r="2.5" fill="#fff8ee" opacity="0.8"/>
+          <circle cx="192" cy="106" r="2.5" fill="#fff8ee" opacity="0.8"/>
+        `,
+        cake: `
+          <ellipse cx="160" cy="157" rx="86" ry="12" fill="url(#sh_${uid})"/>
+          <ellipse cx="160" cy="150" rx="76" ry="10.5" fill="url(#cup_${uid})"/>
+          <path d="M88 142 L158 62 L232 108 L232 142 Z" fill="url(#pastry_${uid})" filter="url(#soft3d_${uid})"/>
+          <path d="M90 125 L230 125 L230 135 L90 135 Z" fill="url(#frost_${uid})" opacity="0.94"/>
+          <path d="M92 115 L158 62 L230 108 L230 120 L158 83 L92 124 Z" fill="url(#frost_${uid})"/>
+          <path d="M110 106 Q120 125 130 104 Q140 126 150 99 Q158 119 166 91" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+          <rect x="122" y="88" width="8" height="3.5" rx="1.75" transform="rotate(-22 126 90)" fill="#e05a6d"/>
+          <rect x="148" y="80" width="8" height="3.5" rx="1.75" transform="rotate(18 152 82)" fill="#5f9c6b"/>
+          <rect x="174" y="92" width="8" height="3.5" rx="1.75" transform="rotate(-15 178 94)" fill="#f2b84b"/>
+          <rect x="196" y="103" width="8" height="3.5" rx="1.75" transform="rotate(25 200 105)" fill="#3a78b5"/>
+          <circle cx="159" cy="57" r="11.5" fill="#e05a6d"/>
+          <circle cx="155" cy="53" r="3.5" fill="#ffffff" opacity="0.75"/>
+          <path d="M159 46 Q170 33 182 39" fill="none" stroke="#5f9c6b" stroke-width="4.5" stroke-linecap="round"/>
+        `
+      };
+
+      const content = scenes[kind] || scenes.latte;
+      return `<svg viewBox="0 0 320 175" width="100%" height="${height}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}${content}</svg>`;
+    }
+
+    (() => {
+      const STORAGE_MENU = 'bh_auto_menu_v3';
+      const STORAGE_CART = 'bh_auto_cart_v3';
+      const STORAGE_ORDERS = 'bh_auto_orders_v3';
+
+      let menu = JSON.parse(localStorage.getItem(STORAGE_MENU) || 'null');
+      if (!Array.isArray(menu) || menu.length < 6) {
+        menu = cloneMenu();
+        localStorage.setItem(STORAGE_MENU, JSON.stringify(menu));
+      }
+      let cart = JSON.parse(localStorage.getItem(STORAGE_CART) || '[]');
+      const toggledIds = new Set();
+      const drinkTemps = new Map();
+      let selectedId = menu[0].id;
+      let tempMode = 'hot';
+      let lastCombo = null;
+      let aiTurn = 0;
+      let lastComboKey = '';
+
+      const menuGrid = document.getElementById('menu-grid');
+      const searchInput = document.getElementById('search-input');
+      const categorySelect = document.getElementById('category-select');
+      const addForm = document.getElementById('add-product-form');
+      const btnReset = document.getElementById('btn-reset');
+      const productSelect = document.getElementById('product-select');
+      const detailTitle = document.getElementById('detail-title');
+      const detailSvg = document.getElementById('detail-svg');
+      const detailName = document.getElementById('detail-name');
+      const detailNotes = document.getElementById('detail-notes');
+      const btnToggleArt = document.getElementById('btn-toggle-art');
+      const btnHot = document.getElementById('btn-hot');
+      const btnCold = document.getElementById('btn-cold');
+      const cartList = document.getElementById('cart-list');
+      const cartTotal = document.getElementById('cart-total');
+      const btnCheckout = document.getElementById('btn-checkout');
+      const btnGet = document.getElementById('btn-get');
+      const moodSelect = document.getElementById('mood-select');
+      const btnAi = document.getElementById('btn-ai');
+      const btnAiAdd = document.getElementById('btn-ai-add');
+      const aiOutput = document.getElementById('ai-output');
+      const statusMsg = document.getElementById('status-msg');
+
+      const api = window.axios ? window.axios.create({ baseURL: 'https://jsonplaceholder.typicode.com', timeout: 6000 }) : null;
+      const saveMenu = () => localStorage.setItem(STORAGE_MENU, JSON.stringify(menu));
+      const saveCart = () => localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+
+      const getTempForItem = (item) => (item.category !== 'bebida' ? null : (drinkTemps.get(item.id) || (item.id === 3 ? 'cold' : 'hot')));
+
+      function renderProductSelect() {
+        productSelect.innerHTML = menu.map((m) => `<option value="${m.id}">${m.name} · Bs ${m.price}</option>`).join('');
+        productSelect.value = String(selectedId);
+      }
+
+      function renderDetail() {
+        const item = menu.find((m) => m.id === selectedId) || menu[0];
+        if (!item) return;
+        selectedId = item.id;
+        renderProductSelect();
+
+        const isSecond = toggledIds.has(item.id);
+        const activeTemp = item.category === 'bebida' ? getTempForItem(item) : tempMode;
+        detailTitle.textContent = `${item.name} · ${activeTemp === 'cold' ? 'Frío' : 'Caliente'}`;
+        detailSvg.innerHTML = drawIllustration(isSecond ? item.artB : item.artA, isSecond ? 2 : 1, 150);
+        detailName.textContent = `${item.name} — Bs ${Number(item.price).toFixed(2)} (${isSecond ? '2.ª vista' : '1.ª vista'})`;
+        const lines = activeTemp === 'hot' ? item.hotInfo : item.coldInfo;
+        detailNotes.innerHTML = lines.map((l) => `<li>${l}</li>`).join('');
+        btnHot.classList.toggle('active', activeTemp === 'hot');
+        btnCold.classList.toggle('active', activeTemp === 'cold');
+      }
+
+      function changeQty(key, delta) {
+        const idx = cart.findIndex((c) => c.key === key);
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        saveCart();
+        renderCart();
+      }
+
+      function renderCart() {
+        const total = cart.reduce((acc, c) => acc + c.price * c.qty, 0);
+        cartTotal.textContent = `Bs ${total.toFixed(2)}`;
+        if (!cart.length) {
+          cartList.innerHTML = '<p class="status">Sin productos en tu pedido.</p>';
+          btnCheckout.disabled = true;
+          return;
+        }
+        btnCheckout.disabled = false;
+        cartList.innerHTML = '';
+        for (const c of cart) {
+          const row = document.createElement('div');
+          row.className = 'cart-row';
+          const tempTxt = c.temp ? ` (${c.temp === 'cold' ? 'Frío' : 'Caliente'})` : '';
+          row.innerHTML = `
+            <div><strong>${c.name}${tempTxt}</strong><br><span class="status">Bs ${c.price} × ${c.qty} = <strong>Bs ${(c.price * c.qty).toFixed(2)}</strong></span></div>
+            <div class="cart-actions">
+              <button type="button" class="btn btn-outline btn-mini dec">-</button>
+              <span>${c.qty}</span>
+              <button type="button" class="btn btn-mini inc">+</button>
+            </div>
+          `;
+          row.querySelector('.dec').addEventListener('click', () => changeQty(c.key, -1));
+          row.querySelector('.inc').addEventListener('click', () => changeQty(c.key, 1));
+          cartList.appendChild(row);
+        }
+      }
+
+      function addToCart(item) {
+        const temp = item.category === 'bebida' ? getTempForItem(item) : null;
+        const key = `${item.id}_${temp || 'base'}`;
+        const found = cart.find((c) => c.key === key);
+        if (found) found.qty += 1;
+        else cart.push({ key, id: item.id, name: item.name, temp, price: item.price, qty: 1 });
+        saveCart();
+        renderCart();
+        statusMsg.textContent = `Agregado: ${item.name}${temp ? ` (${temp === 'cold' ? 'Frío' : 'Caliente'})` : ''}.`;
+      }
+
+      function renderMenu() {
+        const q = searchInput.value.trim().toLowerCase();
+        const cat = categorySelect.value;
+        const list = menu.filter((m) => (cat === 'todos' || m.category === cat) && (m.name.toLowerCase().includes(q) || m.notes.toLowerCase().includes(q)));
+        menuGrid.innerHTML = '';
+        if (!list.length) {
+          menuGrid.innerHTML = '<p class="status">No hay productos con ese filtro.</p>';
+          return;
+        }
+        for (const item of list) {
+          const isSecond = toggledIds.has(item.id);
+          const currentTemp = getTempForItem(item);
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = `
+            <button type="button" class="art-btn" title="Presiona para alternar dibujo">
+              ${drawIllustration(isSecond ? item.artB : item.artA, isSecond ? 2 : 1, 150)}
+              <div class="art-caption">
+                <span class="pill-tag">${isSecond ? '2.ª vista' : item.category}</span>
+                <span class="art-title">${item.name}</span>
+              </div>
+            </button>
+            <div class="card-body">
+              <p>${item.notes}</p>
+              ${item.category === 'bebida' ? `
+                <div class="drink-temp">
+                  <label for="temp-${item.id}">Temperatura:</label>
+                  <select id="temp-${item.id}" class="temp-select">
+                    <option value="hot" ${currentTemp === 'hot' ? 'selected' : ''}>Caliente</option>
+                    <option value="cold" ${currentTemp === 'cold' ? 'selected' : ''}>Frío</option>
+                  </select>
+                </div>
+              ` : ''}
+              <div class="card-foot">
+                <strong>Bs ${item.price}</strong>
+                <button type="button" class="btn add-btn">Agregar</button>
+              </div>
+            </div>
+          `;
+          card.querySelector('.art-btn').addEventListener('click', () => {
+            if (toggledIds.has(item.id)) toggledIds.delete(item.id); else toggledIds.add(item.id);
+            selectedId = item.id;
+            renderMenu();
+            renderDetail();
+          });
+          const sel = card.querySelector('.temp-select');
+          if (sel) sel.addEventListener('change', (e) => { drinkTemps.set(item.id, e.target.value); tempMode = e.target.value; selectedId = item.id; renderDetail(); });
+          card.querySelector('.add-btn').addEventListener('click', () => addToCart(item));
+          menuGrid.appendChild(card);
+        }
+      }
+
+      productSelect.addEventListener('change', (e) => { selectedId = Number(e.target.value); renderDetail(); });
+      btnToggleArt.addEventListener('click', () => {
+        if (toggledIds.has(selectedId)) toggledIds.delete(selectedId); else toggledIds.add(selectedId);
+        renderMenu();
+        renderDetail();
+      });
+
+      addForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('new-name').value.trim();
+        const category = document.getElementById('new-category').value;
+        const price = Number(document.getElementById('new-price').value);
+        const notes = document.getElementById('new-notes').value.trim() || 'Especialidad de la casa';
+        if (!name || price <= 0) return;
+        const newItem = {
+          id: Date.now(), name, category, price, notes,
+          hotInfo: ['Preparación recién hecha', 'Taza cerámica azul'],
+          coldInfo: ['Servido bien frío', 'Hielo cristalino'],
+          artA: category === 'bebida' ? 'latte' : 'cake',
+          artB: category === 'bebida' ? 'coldbrew' : 'croissant'
+        };
+        menu.push(newItem);
+        saveMenu();
+        selectedId = newItem.id;
+        addForm.reset();
+        renderMenu();
+        renderDetail();
+        statusMsg.textContent = `Agregado: ${name} (Bs ${price}).`;
+      });
+
+      btnReset.addEventListener('click', () => {
+        menu = cloneMenu(); saveMenu(); selectedId = menu[0].id;
+        renderMenu(); renderDetail(); statusMsg.textContent = 'Menú restaurado a 6 productos.';
+      });
+
+      btnHot.addEventListener('click', () => { tempMode = 'hot'; const it = menu.find((m) => m.id === selectedId); if (it && it.category === 'bebida') drinkTemps.set(it.id, 'hot'); renderMenu(); renderDetail(); });
+      btnCold.addEventListener('click', () => { tempMode = 'cold'; const it = menu.find((m) => m.id === selectedId); if (it && it.category === 'bebida') drinkTemps.set(it.id, 'cold'); renderMenu(); renderDetail(); });
+      searchInput.addEventListener('input', renderMenu);
+      categorySelect.addEventListener('change', renderMenu);
+
+      btnGet.addEventListener('click', async () => {
+        statusMsg.textContent = 'Consultando GET REST...';
+        try {
+          const res = api ? await api.get('/posts/1') : await (await fetch('https://jsonplaceholder.typicode.com/posts/1')).json();
+          const data = res.data || res;
+          statusMsg.textContent = `GET OK (#${data.id}): ${String(data.title).slice(0, 38)}...`;
+        } catch { statusMsg.textContent = 'Sin conexión para GET REST.'; }
+      });
+
+      btnCheckout.addEventListener('click', async () => {
+        btnCheckout.disabled = true;
+        statusMsg.textContent = 'Enviando pedido...';
+        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        try {
+          const payload = { canal: 'Auto Blue Hours', items: cart, total };
+          const res = api ? await api.post('/posts', payload) : await (await fetch('https://jsonplaceholder.typicode.com/posts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })).json();
+          const data = res.data || res;
+          const ticketId = data.id || Date.now();
+          try {
+            const orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS) || '[]');
+            orders.unshift({ ticket: ticketId, total, fecha: new Date().toISOString(), items: cart });
+            localStorage.setItem(STORAGE_ORDERS, JSON.stringify(orders.slice(0, 20)));
+          } catch {}
+          cart = []; saveCart(); renderCart();
+          statusMsg.textContent = `Pedido enviado por Bs ${total.toFixed(2)} (Ticket #${ticketId} · Mock REST).`;
+        } catch { statusMsg.textContent = 'Error al enviar pedido.'; btnCheckout.disabled = false; }
+      });
+
+      const AI_RULES = {
+        estudio: {
+          nota: 'Enfoque y ruta',
+          preferBebida: ['latte', 'cold brew'],
+          preferPostre: ['croissant', 'roll']
+        },
+        relax: {
+          nota: 'Suave y cremoso',
+          preferBebida: ['matcha', 'latte'],
+          preferPostre: ['tarta', 'roll']
+        }
+      };
+
+      function pickByCategoryRotating(cat, keywords) {
+        const items = menu.filter((m) => m.category === cat);
+        if (!items.length) return null;
+
+        const preferred = items.filter((m) =>
+          keywords.some((k) => m.name.toLowerCase().includes(k))
+        );
+        const pool = preferred.length ? preferred : items;
+        const inCart = new Set(cart.map((c) => c.id));
+
+        const notInCart = pool.filter((m) => !inCart.has(m.id));
+        const candidates = notInCart.length ? notInCart : pool;
+        return candidates[aiTurn % candidates.length];
+      }
+
+      btnAi.addEventListener('click', async () => {
+        btnAi.disabled = true;
+        btnAiAdd.style.display = 'none';
+        aiOutput.textContent = 'Consultando...';
+        try {
+          await wait(250);
+          const rule = AI_RULES[moodSelect.value] || AI_RULES.estudio;
+
+          let bebida = null;
+          let postre = null;
+          let comboKey = '';
+
+          const maxTries = Math.max(menu.length, 4);
+          for (let i = 0; i < maxTries; i++) {
+            bebida = pickByCategoryRotating('bebida', rule.preferBebida);
+            postre = pickByCategoryRotating('postre', rule.preferPostre);
+            aiTurn += 1;
+            const combo = [bebida, postre].filter(Boolean);
+            comboKey = combo.map((x) => x.id).join('-');
+            if (comboKey !== lastComboKey || maxTries <= 2) break;
+          }
+
+          lastCombo = [bebida, postre].filter(Boolean);
+          if (!lastCombo.length) {
+            aiOutput.textContent = 'Agrega productos al menú para sugerir un combo.';
+            return;
+          }
+          lastComboKey = comboKey;
+          const subtotal = lastCombo.reduce((s, i) => s + i.price, 0);
+          aiOutput.textContent = `${rule.nota}: ${lastCombo.map((i) => i.name).join(' + ')} (Bs ${subtotal.toFixed(2)}).`;
+          btnAiAdd.style.display = 'inline-block';
+        } finally {
+          btnAi.disabled = false;
+        }
+      });
+
+      btnAiAdd.addEventListener('click', () => {
+        if (!lastCombo) return;
+        for (const item of lastCombo) addToCart(item);
+        selectedId = lastCombo[0].id;
+        renderDetail();
+      });
+
+      renderMenu();
+      renderDetail();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
